@@ -24,10 +24,10 @@ from gensim.similarities import MatrixSimilarity
 from gensim.matutils import sparse2full
 
 app = Flask(__name__)
-app.secret_key = 'your_secret_key'
+app.secret_key = os.environ.get('FLASK_SECRET_KEY') or os.urandom(32)
 
 # MongoDB configuration for user profiles
-app.config['MONGO_URI'] = 'mongodb+srv://adarshmishra:***REMOVED***@messportal.qrkbtya.mongodb.net/Assign-FS'
+app.config['MONGO_URI'] = os.environ['MONGO_URI']
 mongo = PyMongo(app)
 collection = mongo.db.profiles
 assignments_collection = mongo.db['assignments']
@@ -37,8 +37,8 @@ answer_collection = mongo.db['answer']
 app.config['MAIL_SERVER'] = 'smtp.gmail.com'  # Replace with your SMTP server address
 app.config['MAIL_PORT'] = 587  # Replace with your SMTP server port (usually 587 for TLS)
 app.config['MAIL_USE_TLS'] = True
-app.config['MAIL_USERNAME'] = 'fittrack2@gmail.com'  # Replace with your email username
-app.config['MAIL_PASSWORD'] = '***REMOVED***'  # Replace with your email password
+app.config['MAIL_USERNAME'] = os.environ.get('MAIL_USERNAME')
+app.config['MAIL_PASSWORD'] = os.environ.get('MAIL_PASSWORD')
 app.config['UPLOAD_FOLDER'] = 'uploads/'
 mail = Mail(app)
 
